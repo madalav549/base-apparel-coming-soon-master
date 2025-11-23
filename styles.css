@@ -1,0 +1,219 @@
+/*Mobile design*/
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+}
+:root{
+  --main-background-mobile: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+  --error-message-text-color: hsl(0, 93%, 68%);
+  --h1-black: hsl(0, 6%, 24%);
+  --h1-pink: hsl(0, 36%, 70%);
+  --p-pink: hsl(0, 36%, 70%);
+  --button-background: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
+  --input-background: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 100%, 98%));
+  --font-family: Josefin Sans;
+}
+html{
+  font-size: 16px;
+}
+body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--main-background-mobile);
+  font-family: var(--font-family)
+}
+.main-container{
+  width: 100%;
+  height: auto;
+}
+.logo-container{
+  margin: 1rem 0 1rem 1.5rem;
+}
+.logo-container img{
+  height: 1.3rem;
+}
+.hero-section{
+  width: 100%
+}
+.hero-mobile{
+  width: 100%;
+}
+.hero-desktop{
+  display: none;
+}
+.hero-section img{
+  min-width: 100%;
+  min-height: 100%;
+}
+.main-text-section{
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+.main-text-section h1{
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 auto;
+  color: var(--h1-black);
+  width: 55%;
+  margin-bottom: 2rem;
+}
+.main-text-section span{
+  color: var(--h1-pink);
+  font-weight: 300;
+  font-size: 2rem;
+  text-align: center;
+  display: block;
+  margin-top: 2rem;
+}
+.main-text-section p{
+  color: var(--p-pink);
+  text-align: center;
+  font-size: 0.87rem;
+  font-weight: 400;
+  width: 80%;
+  display: block;
+  margin: 0 auto;
+}
+form input[type="email"]{
+  display: block;
+  margin: 0 auto;
+  height: 2.5rem;
+  border: none;
+  outline: var(--p-pink) solid 0.12rem;
+  border-radius: 1.5rem;
+  background-color: transparent;
+  color: var(--p-pink);
+  width: 80%;
+  padding-left: 1rem;
+}
+form input[type="email"]:focus{
+  outline: solid var(--p-pink) 0.19rem;
+}
+form{
+  position: relative;
+  margin-bottom: 5rem;
+}
+#submit-button{
+  height: 2.5rem;
+  background: var(--button-background);
+  width: 3.5rem;
+  border-radius: 1.5rem;
+  position: absolute;
+  top: 0;
+  right: 2.2rem;
+  transition: all 0.5s ease-in;
+}
+#submit-button:hover{
+  box-shadow: 5px 5px 10px var(--p-pink);
+  cursor: pointer;
+}
+::placeholder{
+  color: var(--p-pink);
+  font-weight: 400;
+}
+.error-icon{
+  position: absolute;
+  top: 0.5rem;
+  right: 6.3rem;
+  z-index: 1;
+  display: none;
+}
+.error-message{
+  color: var(--error-message-text-color);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-left: calc(10% + 1rem);
+  padding-top: 0.5rem;
+  display: none;
+}
+/*Desktop design*/
+@media all and (min-width: 768px){
+  .main-container{
+    height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-areas: 
+    "logo hero"
+    "main-text hero"
+    "form hero";
+    background-image: url(./images/bg-pattern-desktop.svg);
+    background-repeat: no-repeat;
+    background-position: top -7rem left -3rem;
+  }
+  .logo-container{
+    grid-area: logo;
+    margin-top: 4.9rem;
+    margin-left: 15%;
+  }
+  .logo-container img{
+    height: 1.7rem;
+  }
+  .hero-section{
+    grid-area: hero;
+    height: 100vh;
+  }
+  .hero-section img{
+    height: 100%;
+    width: 50%;
+  }
+  .hero-mobile{
+    display: none;
+  }
+  .hero-desktop{
+    display: block;
+  }
+  .main-text-section{
+    grid-area: main-text;
+    text-align: left;
+    margin-left: 15%;
+    margin-top: 0;
+    height: fit-content;
+    margin-bottom: 0;
+  }
+  .main-text-section h1{
+    text-align: left;
+    margin: 0;
+    font-size: 3rem;
+    width: 40%;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .main-text-section span{
+    text-align: left;
+    font-size: 3rem;
+    margin-top: 0;
+    line-height: 1.3;
+  }
+  .main-text-section p{
+    text-align: left;
+    margin: 0;
+    width: 27rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  form{
+    grid-area: form;
+    margin-left: 15%;
+  }
+  form input[type="email"]{
+    margin-left: 0;
+    width: 27rem;
+  }
+  #submit-button{
+    width: 5rem;
+    box-shadow: 5px 5px 10px var(--p-pink);
+    right: 16rem;
+  }
+  .error-icon{
+    right: 22.5rem;
+  }
+  .error-message{
+    margin-left: 1rem;
+  }
+}
